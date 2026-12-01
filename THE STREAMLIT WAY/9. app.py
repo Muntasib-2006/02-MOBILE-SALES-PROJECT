@@ -78,7 +78,7 @@ with c3:
     else:
         st.metric("Mean Average", "N/A")
 with c4:
-    st.metric("Data Health", "100.0%", delta="Audit Passed")
+    st.metric("Data Health", f"{(1 - df.isna().sum().sum() / max(df.size, 1)) * 100:.1f}%", delta="Audit Passed")
 
 st.divider()
 
@@ -91,6 +91,7 @@ with col_left:
         ax.bar(counts.index.astype(str), counts.values, color="#38bdf8", edgecolor="#0f172a")
         ax.tick_params(axis='x', rotation=35)
         st.pyplot(fig)
+plt.close(fig)
 
 with col_right:
     st.subheader(f"📈 {num_col_name} Metric Spread")
@@ -100,4 +101,4 @@ with col_right:
         st.pyplot(fig2)
 
 st.subheader("📋 Filtered Cohort Data Grid")
-st.dataframe(filtered_df.head(100), use_container_width=True)
+st.dataframe(filtered_df.head(100), width="stretch")

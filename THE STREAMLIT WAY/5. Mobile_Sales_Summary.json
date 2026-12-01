@@ -1,14 +1,63 @@
-﻿{
-    "Total_Transactions":  3835,
-    "Total_Units_Sold":  19150,
-    "Total_Revenue_INR":  769204987.97,
-    "Average_Order_Value":  200574.96,
-    "Average_Unit_Price":  40114.04,
-    "Average_Customer_Rating":  3.69,
-    "Unique_Customers":  3652,
-    "Unique_Brands":  5,
-    "Unique_Models":  15,
-    "Unique_Cities":  19,
-    "Date_Range_Start":  "2021-09-08",
-    "Date_Range_End":  "2024-12-31"
+{
+  "total_records": 3835,
+  "total_columns": 27,
+  "completeness_pct": 100.0,
+  "numeric_kpis": {
+    "Transaction_ID": {
+      "sum": 7355530.0,
+      "mean": 1918.0,
+      "median": 1918.0,
+      "min": 1.0,
+      "max": 3835.0
+    },
+    "Date_Key": {
+      "sum": 77575627251.0,
+      "mean": 20228325.23,
+      "median": 20230408.0,
+      "min": 20210908.0,
+      "max": 20241231.0
+    },
+    "Year": {
+      "sum": 7757305.0,
+      "mean": 2022.77,
+      "median": 2023.0,
+      "min": 2021.0,
+      "max": 2024.0
+    },
+    "Month_Number": {
+      "sum": 25169.0,
+      "mean": 6.56,
+      "median": 7.0,
+      "min": 1.0,
+      "max": 12.0
+    },
+    "Day_Of_Month": {
+      "sum": 60351.0,
+      "mean": 15.74,
+      "median": 16.0,
+      "min": 1.0,
+      "max": 31.0
+    },
+    "Units_Sold": {
+      "sum": 19150.0,
+      "mean": 4.99,
+      "median": 5.0,
+      "min": 1.0,
+      "max": 9.0
+    },
+    "Price_Per_Unit": {
+      "sum": 153837331.19,
+      "mean": 40114.04,
+      "median": 40136.49,
+      "min": 10011.11,
+      "max": 69984.48
+    },
+    "Total_Sales_Amount": {
+      "sum": 769204987.97,
+      "mean": 200574.96,
+      "median": 163855.84,
+      "min": 10115.91,
+      "max": 628391.79
+    }
+  }
 }
