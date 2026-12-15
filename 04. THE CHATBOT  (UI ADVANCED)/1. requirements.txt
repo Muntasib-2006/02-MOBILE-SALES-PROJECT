@@ -1,0 +1,4 @@
+# PROCESS STEP 01 of 11 - Python environment (Flask, flask-cors, pypdf)
+Flask>=3.0.0
+flask-cors>=4.0.0
+pypdf>=5.0.0

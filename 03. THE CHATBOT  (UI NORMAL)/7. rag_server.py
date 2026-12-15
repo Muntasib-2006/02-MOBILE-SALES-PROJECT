@@ -472,7 +472,7 @@ def api_chat():
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", "8503"))
+    port = int(os.environ.get("PORT", "8504"))
     print(f"Auto-indexed {len(retrieval_engine.get_sources_summary())} files ({retrieval_engine.total_chunks()} chunks) from: {PROJECT_ROOT}")
-    print(f"THE ULTIMATE CHATBOT DASHBOARD running at: http://127.0.0.1:{port}")
+    print(f"MOBILE SALES CHATBOT (UI NORMAL) running at: http://127.0.0.1:{port}")
     app.run(host="127.0.0.1", port=port, debug=False, threaded=True)

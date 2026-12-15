@@ -12,7 +12,7 @@ except Exception:
 
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 LOCAL_CSV = os.path.join(PROJECT_DIR, "1. Cleaned_Mobile_Sales.csv")
-PIPE_CSV = os.path.normpath(os.path.join(PROJECT_DIR, "..", "THE STREAMLIT WAY", "3. Cleaned_Mobile_Sales.csv"))
+PIPE_CSV = os.path.normpath(os.path.join(PROJECT_DIR, "..", "01. THE STREAMLIT WAY", "3. Cleaned_Mobile_Sales.csv"))
 CLEANED_CSV = PIPE_CSV if os.path.exists(PIPE_CSV) else LOCAL_CSV
 HTML_OUT = os.path.join(PROJECT_DIR, "2. Mobile_Sales_Dashboard.html")
 DATA_PATTERN = re.compile(r"const rawDataset\s*=\s*\[.*?\];", re.DOTALL)

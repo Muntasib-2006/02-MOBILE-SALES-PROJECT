@@ -247,10 +247,10 @@ def _build_csv_analytical_pages(csv_path: str, display_name: str) -> List[Tuple[
                 f"Regions ({len(regions)}): {', '.join(regions)} | Payment Methods ({len(payments)}): {', '.join(payments)}",
             ]
         )
-        if "THE STREAMLIT WAY" in csv_path:
+        if "01. THE STREAMLIT WAY" in csv_path or "THE STREAMLIT WAY" in csv_path:
             schema_lines.append(
                 "Note: Full cohort breakdowns & 3,835-row transaction records are indexed from "
-                "THE HTML WAY/1. Cleaned_Mobile_Sales.csv (identical cleaned dataset)."
+                "02. THE HTML WAY/1. Cleaned_Mobile_Sales.csv (identical cleaned dataset)."
             )
             pages.append((1, "\n".join(schema_lines), None))
             return pages
@@ -321,7 +321,7 @@ def _build_csv_analytical_pages(csv_path: str, display_name: str) -> List[Tuple[
         page_counter += 1
 
         # Only index row-level lookup chunks once: from the canonical HTML-WAY cleaned CSV
-        if "THE HTML WAY" in csv_path or "3. Cleaned_Mobile_Sales.csv" in csv_path:
+        if "02. THE HTML WAY" in csv_path or "THE HTML WAY" in csv_path or "3. Cleaned_Mobile_Sales.csv" in csv_path:
             batch_size = 10
             for start_idx in range(0, total, batch_size):
                 batch = rows[start_idx : start_idx + batch_size]
@@ -589,6 +589,14 @@ class MobileSalesRetrievalEngine:
             self.project_root.rstrip(os.sep).lower() + os.sep
         ):
             self._exclude_dirs.add(server_dir)
+        for sibling in (
+            "03. THE CHATBOT  (UI NORMAL)",
+            "04. THE CHATBOT  (UI ADVANCED)",
+            "THE ULTIMATE CHATBOT DASHBOARD",
+        ):
+            sib_path = os.path.abspath(os.path.join(self.project_root, sibling))
+            if os.path.isdir(sib_path):
+                self._exclude_dirs.add(sib_path)
 
         self._lock = threading.RLock()
         self._chunks: List[Dict[str, Any]] = []
@@ -619,9 +627,9 @@ class MobileSalesRetrievalEngine:
                     continue
                 full_path = os.path.join(root, fname)
                 rel = os.path.relpath(full_path, self.project_root).replace("\\", "/")
-                if rel.startswith("THE HTML WAY/"):
+                if rel.startswith("02. THE HTML WAY/") or rel.startswith("THE HTML WAY/"):
                     cat = "HTML Way"
-                elif rel.startswith("THE STREAMLIT WAY/"):
+                elif rel.startswith("01. THE STREAMLIT WAY/") or rel.startswith("THE STREAMLIT WAY/"):
                     cat = "Streamlit Way"
                 else:
                     cat = "Project Root"

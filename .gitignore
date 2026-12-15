@@ -32,4 +32,10 @@ THE ULTIMATE CHATBOT DASHBOARD/9. rag_memory.db-shm
 THE ULTIMATE CHATBOT DASHBOARD/9. rag_memory.db-wal
 THE ULTIMATE CHATBOT DASHBOARD/10. uploads/*
 THE ULTIMATE CHATBOT DASHBOARD/11. uploaded_docs/*
+03. THE CHATBOT  (UI NORMAL)/9. rag_memory.db*
+03. THE CHATBOT  (UI NORMAL)/10. uploads/*
+03. THE CHATBOT  (UI NORMAL)/11. uploaded_docs/*
+04. THE CHATBOT  (UI ADVANCED)/9. rag_memory.db*
+04. THE CHATBOT  (UI ADVANCED)/10. uploads/*
+04. THE CHATBOT  (UI ADVANCED)/11. uploaded_docs/*
 .ruff_cache/

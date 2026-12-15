@@ -1,4 +1,4 @@
-@echo off
+﻿@echo off
 setlocal
 cd /d "%~dp0"
 
@@ -28,9 +28,9 @@ if errorlevel 1 (
   %PY% -m pip install -r "1. requirements.txt"
 )
 
-echo Starting Mobile Sales Intelligence + Dashboard Assistant on http://127.0.0.1:8503 ...
+echo Starting Mobile Sales Studio (UI ADVANCED) on http://127.0.0.1:8505 ...
 rem Open the browser a few seconds later so the server is already listening.
-start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 4; Start-Process 'http://127.0.0.1:8503'"
+start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 4; Start-Process 'http://127.0.0.1:8505'"
 %PY% "7. rag_server.py"
 
 echo.

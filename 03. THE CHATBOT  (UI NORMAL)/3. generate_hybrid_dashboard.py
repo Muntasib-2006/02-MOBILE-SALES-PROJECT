@@ -18,9 +18,14 @@ import re
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.abspath(os.path.join(BASE_DIR, ".."))
-STREAMLIT_CSV = os.path.join(PROJECT_ROOT, "THE STREAMLIT WAY", "3. Cleaned_Mobile_Sales.csv")
-HTML_CSV = os.path.join(PROJECT_ROOT, "THE HTML WAY", "1. Cleaned_Mobile_Sales.csv")
-CLEANED_CSV = STREAMLIT_CSV if os.path.exists(STREAMLIT_CSV) else HTML_CSV
+STREAMLIT_CSV = os.path.join(PROJECT_ROOT, "01. THE STREAMLIT WAY", "3. Cleaned_Mobile_Sales.csv")
+HTML_CSV = os.path.join(PROJECT_ROOT, "02. THE HTML WAY", "1. Cleaned_Mobile_Sales.csv")
+LEGACY_ST_CSV = os.path.join(PROJECT_ROOT, "THE STREAMLIT WAY", "3. Cleaned_Mobile_Sales.csv")
+LEGACY_HTML_CSV = os.path.join(PROJECT_ROOT, "THE HTML WAY", "1. Cleaned_Mobile_Sales.csv")
+CLEANED_CSV = next(
+    (p for p in (STREAMLIT_CSV, HTML_CSV, LEGACY_ST_CSV, LEGACY_HTML_CSV) if os.path.exists(p)),
+    STREAMLIT_CSV,
+)
 HTML_OUT = os.path.join(BASE_DIR, "2. Mobile_Sales_RAG_Dashboard.html")
 
 DATA_PATTERN = re.compile(r"const rawDataset\s*=\s*\[.*?\];", re.DOTALL)
